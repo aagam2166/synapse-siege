@@ -14,3 +14,75 @@ It should contain things like:
     - other important rules
 
 """
+# Board configuration
+BOARD_WIDTH = 18
+BOARD_HEIGHT = 32
+AREA=BOARD_WIDTH*BOARD_HEIGHT
+
+#River and Bridge configuration
+RIVER_ROW=(16,17)
+BRIDGE_WIDTH=2
+LEFT_BRIDGE_COLUMNS = (3, 4)
+RIGHT_BRIDGE_COLUMNS = (15, 16)
+
+# Match configuration
+MATCH_DURATION_TICKS = ...
+
+# Elixir configuration
+STARTING_ELIXIR = 5
+MAX_ELIXIR = 10
+ELIXIR_REGEN_TICKS = ...
+
+# King Tower configuration
+KING_TOWER_HP = 2400
+KING_TOWER_DAMAGE = 50
+KING_TOWER_ATTACK_PERIOD = ...
+KING_TOWER_RANGE = 7
+RED_KING_TOWER_ACTIVE=0
+BLUE_KING_TOWER_ACTIVE=0
+
+# Princess Tower configuration
+PRINCESS_TOWER_HP = 1400
+PRINCESS_TOWER_DAMAGE = 50
+PRINCESS_TOWER_ATTACK_PERIOD = ...
+PRINCESS_TOWER_RANGE = 7.5
+
+#BLUE TOWERS:
+
+# King Tower positions Blue
+BLUE_KING_TOWER_POSITION ={
+    "row":(2,5),
+    "column":(8,11)
+}
+
+# Left Princess Tower positions Blue
+BLUE_LEFT_PRINCESS_TOWER_POSITION ={
+    "row":(6,8),
+    "column":(3,5)
+}
+
+# Right Princess Tower positions Blue
+BLUE_RIGHT_PRINCESS_TOWER_POSITION ={
+    "row":(6,8),
+    "column":(14,16)
+}
+
+#RED TOWERS:
+
+# King Tower positions Red
+RED_KING_TOWER_POSITION ={
+    "row":(28,31),
+    "column":(8,11)
+}
+
+# Left Princess Tower positions Red
+RED_LEFT_PRINCESS_TOWER_POSITION ={
+    "row":(25,27),
+    "column":(3,5)
+}
+
+# Right Princess Tower positions Red
+RED_RIGHT_PRINCESS_TOWER_POSITION ={
+    "row":(25,27),
+    "column":(14,16)
+}
