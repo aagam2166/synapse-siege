@@ -6,7 +6,7 @@ The game engine and the Gymnasium environment must follow this interface.
 CONTAINS:
     - HAND_SIZE
     - ACTION TYPES
-    - WIN_REWARD, LOSS_REWARD, DRAW_REWARD
+    - WIN_REWARD, LOSS_REWARD
     - EXAMPLE OBSERVATION
 """
 from .cards import CARDS
@@ -30,7 +30,6 @@ PLAY = "play"
 # Terminal rewards
 WIN_REWARD = 1
 LOSS_REWARD = -1
-DRAW_REWARD = 0
 
 
 # Action format:
@@ -78,7 +77,7 @@ def play_action(hand_index: int, row: int, column: int) -> dict:
 #    # Player 1 = Red
 #     "player": {
 #         "id": int,
-#         "elixir": int,
+#         "elixir": int, # Floor of the engine's floating-point elixir
 #         "hand": list
 #     },
 #
@@ -274,6 +273,9 @@ def validate_observation(observation: dict) -> bool:
         is_int(player.get("id")) and player["id"] in (0, 1),
         "player.id must be 0 or 1"
     )
+
+    # The engine stores elixir as a float, but the observation
+    # exposes floor(elixir), so the agent must receive an integer.
 
     require(
         is_int(player.get("elixir"))

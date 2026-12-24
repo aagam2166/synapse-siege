@@ -45,8 +45,11 @@ The observation is represented as a Python dictionary with the following structu
 
 ### Player information
 - `id`: Player identifier (`0` or `1`).
-- `elixir`: Current elixir available to the agent.
-- `hand`: List of cards currently available to play. The hand contains exactly four cards.
+- `elixir`: Current elixir available to the agent, represented as an integer.
+  The game engine maintains elixir as a floating-point value, but the
+  observation exposes it rounded down using `floor(elixir)`.
+- `hand`: List of cards currently available to play. The hand contains
+  exactly four cards.
 
 ### Tower information
 Each tower contains:
@@ -105,15 +108,14 @@ The agent chooses a card from its current hand and deploys it at a specified boa
 
 ## 3. Reward
 
-The agent receives a terminal reward based on the match outcome:
+The agent receives a terminal reward based on the match outcome.
 
 | Match outcome | Reward |
 |---|---:|
 | Win | +1 |
 | Loss | -1 |
-| Draw | 0 |
 
-The reward is zero-sum between the two players: a win for one player is a loss for the other.
+There are no draws in the game.
 
-The reward is assigned at the end of the match. The reward values are defined by the interface constants `WIN_REWARD`, `LOSS_REWARD`, and `DRAW_REWARD`.
-
+The reward is assigned at the end of the match. The reward values
+are defined by the interface constants `WIN_REWARD` and `LOSS_REWARD`.
