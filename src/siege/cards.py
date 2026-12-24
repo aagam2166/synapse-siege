@@ -58,14 +58,14 @@ CARDS = {
     "giant": {
         "cost": 5,
         "hp": 1550,
-        "damage": 126,
+        "damage": 100,
         "attack_every": 15,
         "speed": 1 / 13,
         "range": 1,
         "targets": "towers",
     },
 
-    # high damage troop but low health and slow speed
+    # high damage troop but low health and fastest speed
     "berserker": {
         "cost": 4,
         "hp": 540,

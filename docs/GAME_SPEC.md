@@ -30,6 +30,7 @@ equivalent Level 1 values and then rounded.(Scale down)
 
 ## Movement and Targeting
 
+
 ### Movement
 
  Troops move horizontally or vertically across the grid.
@@ -46,7 +47,7 @@ equivalent Level 1 values and then rounded.(Scale down)
   within attack range. Otherwise, they advance
   towards the nearest enemy tower.
  Giant ignores enemy troops and targets towers only.
- #not v sure about how we r measuring distances and tie breaker rules 
+ The distance is measured between cell centres, a target is in range if the distance is at most the card's range, and a tie goes to the lowest troop id.
 
 ### Combat
 
